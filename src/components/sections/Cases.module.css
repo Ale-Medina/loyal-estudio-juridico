@@ -1,0 +1,87 @@
+.cases {
+  padding-block: var(--section-pad-y);
+}
+
+.heading {
+  max-width: 640px;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  margin-top: 12px;
+}
+
+.lead {
+  margin-top: 18px;
+  font-size: 1.1rem;
+}
+
+.grid {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.card {
+  background: var(--cream);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  padding: 32px 30px;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(28, 24, 16, 0.12);
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--gold-deep);
+  color: var(--gold-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+}
+
+.cardTitle {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.desc {
+  margin-top: 12px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--gray-l);
+}
+
+.result {
+  margin-top: 20px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold-deep);
+  font-size: 1.05rem;
+}
+
+.note {
+  margin-top: 40px;
+  font-size: 0.82rem;
+  color: var(--gray-l);
+  max-width: 720px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

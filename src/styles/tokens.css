@@ -1,0 +1,43 @@
+/*
+  Design tokens de LOYAL — Estudio Jurídico.
+  Cambiar acá impacta todo el sitio (paleta, tipografías, espaciados).
+*/
+:root {
+  /* Paleta — fondos oscuros */
+  --black: #14110b;
+  --carbon: #1c1810;
+  --panel-dark: #241f15;
+
+  /* Paleta — fondos claros (beige/arena) */
+  --beige-1: #efe4cd;
+  --beige-2: #d9c9a8;
+
+  /* Texto */
+  --cream: #f3ebda;
+  --ink: #1c1810;
+  --gray-d: #a89f8a; /* texto secundario sobre oscuro */
+  --gray-l: #6f6656; /* texto secundario sobre beige */
+
+  /* Dorado (acento) */
+  --gold: #c9a24b;
+  --gold-soft: #e0c37e;
+  --gold-deep: #a3802f;
+
+  /* Líneas / bordes */
+  --line-dark: rgba(255, 255, 255, 0.06);
+  --line-light: rgba(28, 24, 16, 0.14);
+  --line-gold: rgba(201, 162, 75, 0.3);
+
+  /* Tipografía */
+  --font-display: 'Archivo', sans-serif;
+  --font-serif: 'Fraunces', serif;
+
+  /* Espaciado editorial */
+  --section-pad-y: clamp(72px, 10vw, 140px);
+  --container-w: 1180px;
+  --container-pad-x: clamp(20px, 5vw, 40px);
+
+  /* Radios y transiciones */
+  --radius: 2px;
+  --ease: cubic-bezier(0.6, 0.2, 0.2, 1);
+}

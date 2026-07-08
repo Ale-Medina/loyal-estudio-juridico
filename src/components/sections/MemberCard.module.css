@@ -1,0 +1,170 @@
+.card {
+  position: relative;
+  background: var(--carbon);
+  border-radius: var(--radius);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 24px 48px rgba(20, 17, 11, 0.28);
+}
+
+/* Línea dorada que se dibuja en el borde superior al hover */
+.topLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+  z-index: 2;
+}
+
+.card:hover .topLine {
+  transform: scaleX(1);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--gold-soft), var(--gold-deep));
+}
+
+.initials {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3.2rem;
+  color: rgba(20, 17, 11, 0.35);
+  transition: transform 0.6s var(--ease);
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s var(--ease);
+}
+
+.card:hover .initials,
+.card:hover .photoImg {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.info {
+  padding: 22px 24px 26px;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.08rem;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+}
+
+.role {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold);
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+
+/* Overlay con áreas + WhatsApp, se despliega al hover */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(20, 17, 11, 0) 0%, var(--carbon) 50%);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.card:hover .overlay {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.areas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.areas li {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--cream);
+  opacity: 0.9;
+  padding-left: 14px;
+  position: relative;
+}
+
+.areas li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.waBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 10px 18px;
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: background 0.25s;
+}
+
+.waBtn:hover {
+  background: var(--gold-soft);
+}
+
+/* En touch devices no hay :hover fiable: mostramos el overlay siempre visible pero compacto */
+@media (hover: none) {
+  .overlay {
+    position: static;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    background: none;
+    padding: 0 24px 22px;
+  }
+
+  .topLine {
+    transform: scaleX(1);
+  }
+}

@@ -1,0 +1,29 @@
+.contact {
+  padding-block: var(--section-pad-y);
+}
+
+.card {
+  max-width: 720px;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  margin-top: 12px;
+}
+
+.address {
+  margin-top: 20px;
+  font-size: 1.2rem;
+}
+
+.desc {
+  margin-top: 14px;
+  color: var(--gray-l);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  max-width: 560px;
+}
+
+.actions {
+  margin-top: 38px;
+}

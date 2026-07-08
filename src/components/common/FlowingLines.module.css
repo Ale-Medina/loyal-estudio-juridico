@@ -1,0 +1,55 @@
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-linecap: round;
+}
+
+/* Cuatro capas a distinta velocidad/opacidad para dar sensación de profundidad. */
+.l1 {
+  stroke-width: 1.4;
+  opacity: 0.12;
+  stroke-dasharray: 6 16;
+  animation: flow 22s linear infinite;
+}
+
+.l2 {
+  stroke-width: 1;
+  opacity: 0.08;
+  stroke-dasharray: 4 12;
+  animation: flow 32s linear infinite reverse;
+}
+
+.l3 {
+  stroke-width: 1.6;
+  opacity: 0.06;
+  stroke-dasharray: 10 20;
+  animation: flow 40s linear infinite;
+}
+
+.l4 {
+  stroke-width: 1;
+  opacity: 0.1;
+  stroke-dasharray: 3 10;
+  animation: flow 27s linear infinite reverse;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path {
+    animation: none;
+  }
+}

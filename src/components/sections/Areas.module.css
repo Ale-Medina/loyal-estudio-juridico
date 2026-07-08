@@ -1,0 +1,96 @@
+.areas {
+  padding-block: var(--section-pad-y);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.heading {
+  max-width: 640px;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  margin-top: 12px;
+}
+
+.lead {
+  margin-top: 18px;
+  font-size: 1.1rem;
+}
+
+.grid {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line-dark);
+  border-left: 1px solid var(--line-dark);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 36px;
+  border-right: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+  transition: transform 0.35s var(--ease), background-color 0.35s;
+}
+
+.card:hover {
+  transform: translateX(6px);
+  background: var(--panel-dark);
+}
+
+/* Brillo dorado que recorre la tarjeta al hover */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(201, 162, 75, 0.18) 45%,
+    rgba(224, 195, 126, 0.35) 50%,
+    rgba(201, 162, 75, 0.18) 55%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+}
+
+.card:hover::after {
+  transform: translateX(130%);
+}
+
+.num {
+  position: relative;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold);
+  font-size: 1.3rem;
+}
+
+.name {
+  position: relative;
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size: 1.12rem;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
